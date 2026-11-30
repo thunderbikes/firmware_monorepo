@@ -1,12 +1,12 @@
 #include "main.h"
 #include "FreeRTOS.h"
 #include "task.h"
-
-
+#include "can_send_test.h"
 
 #define STACK_SIZE 256
 
 extern CAN_HandleTypeDef hcan; 
+
 
 static StaticTask_t can_test_buffer; 
 static StackType_t can_test_stack[STACK_SIZE]; 

@@ -71,6 +71,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     #"${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/dbc/telem_test.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/can_app/can_app.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/can_app/can_send_test.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/shared_data/can_rx_queue.c"
+    
     #TRY TO ADD ALL STUFF IN DIRECTORIES
 )
 
@@ -82,6 +84,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     #"${CMAKE_CURRENT_SOURCE_DIR}/Core/Inc/shared_data"
     #"${CMAKE_CURRENT_SOURCE_DIR}/Core/Inc/dbc"
     "${CMAKE_CURRENT_SOURCE_DIR}/Core/Inc/can_app"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Core/Inc/shared_data"
 )
 
 # Add project symbols (macros)

@@ -3,6 +3,8 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "can_app.h"
+#include "can_rx_queue.h"
+
 
 
 void CanAppInit(CAN_HandleTypeDef *hcan) {
@@ -42,15 +44,14 @@ void CanAppInit(CAN_HandleTypeDef *hcan) {
 
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan) {
 
-    //debug watch vars 
-    uint8_t bms_indicator = 0; 
-    uint8_t motcon_indicator = 0; 
-    uint8_t vcu_indicator = 0; 
+    BaseType_t higher_priority_task_woken = pdFALSE; 
 
     while (HAL_CAN_GetRxFifoFillLevel(hcan, CAN_RX_FIFO0)) {
         CanQueueEntry_t message_package; 
 
         CAN_RxHeaderTypeDef rx_header; 
+
+
 
         if(HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rx_header, message_package.data_payload) != HAL_OK) {
 
@@ -60,19 +61,11 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan) {
 
         message_package.message_id = rx_header.StdId; 
         message_package.timestamp_ms = HAL_GetTick(); 
+        
+        xQueueSendToBackFromISR(can_rx_queue, &message_package, &higher_priority_task_woken); 
 
-        switch (rx_header.StdId) {
-            case BMS_MSG:
-                bms_indicator = 1; 
-                break; 
-            case VCU_MSG:
-                vcu_indicator = 1; 
-                break; 
-            case MOTCON_MSG: 
-                motcon_indicator = 1; 
-                break; 
+        portYIELD_FROM_ISR(higher_priority_task_woken); 
 
-        }
     }
 
 }

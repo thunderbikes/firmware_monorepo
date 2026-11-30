@@ -26,6 +26,7 @@
 #include "task.h"
 #include "can_init.h"
 #include "can_send_test.h"
+#include "can_rx_queue.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -132,8 +133,9 @@ int main(void)
   MX_SPI2_Init();
   MX_FATFS_Init();
   /* USER CODE BEGIN 2 */
-  CanAppInit(&hcan);
   InitCANTestTask(); 
+  InitCANRxQueue();  //must be called before can start, otherwise interrupt could fire before queue is set up
+  CanAppInit(&hcan);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -444,6 +446,7 @@ void Error_Handler(void)
   __disable_irq();
   while (1)
   {
+    HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin); 
   }
   /* USER CODE END Error_Handler_Debug */
 }

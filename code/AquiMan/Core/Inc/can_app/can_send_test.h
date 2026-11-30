@@ -1,4 +1,5 @@
 #pragma once 
 
-void InitCANTestTask(); 
+#include "main.h"
 
+void InitCANTestTask(); 
