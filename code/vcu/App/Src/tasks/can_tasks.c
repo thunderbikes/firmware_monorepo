@@ -44,23 +44,23 @@ void tbike_can_send_thread(void *PvParameters)
 
 void init_can_tasks(void)
 {
-	// can_recv_task_handle = xTaskCreateStatic(
-	// 	tbike_can_recv_thread,
-	// 	"Blink1Task",
-	// 	STACK_SIZE,
-	// 	NULL,
-	// 	tskIDLE_PRIORITY + 1,
-	// 	s_blink1_stack,
-	// 	&s_blink1_buffer
-	// );
+	can_recv_task_handle = xTaskCreateStatic(
+		tbike_can_recv_thread,
+		"CanRecvTask",
+		STACK_SIZE,
+		NULL,
+		tskIDLE_PRIORITY + 1,
+		s_can_recv_stack,
+		&s_can_recv_buffer
+	);
 
-	// can_send_task_handle = xTaskCreateStatic(
-	// 	tbike_can_send_thread,
-	// 	"Blink2Task",
-	// 	STACK_SIZE,
-	// 	NULL,
-	// 	tskIDLE_PRIORITY + 1,
-	// 	s_blink2_stack,
-	// 	&s_blink2_buffer
-	// );
+	can_send_task_handle = xTaskCreateStatic(
+		tbike_can_send_thread,
+		"CanSendTask",
+		STACK_SIZE,
+		NULL,
+		tskIDLE_PRIORITY + 1,
+		s_can_send_stack,
+		&s_can_send_buffer
+	);
 }

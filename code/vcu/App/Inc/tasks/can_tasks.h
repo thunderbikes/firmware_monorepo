@@ -21,14 +21,14 @@
 void init_can_tasks(void);
 
 /**
- * @brief Blink task for the first LED on the STM32F103 Bluepill board.
+ * @brief Task for receiving CAN messages on VCU dev board.
  * 
  * @param PvParameters 
  */
 void tbike_can_recv_thread(void *PvParameters);
 
 /**
- * @brief Blink task for the second LED on the STM32F103 Bluepill board.
+ * @brief Task for sending CAN messages on VCU dev board.
  * 
  * @param PvParameters 
  */

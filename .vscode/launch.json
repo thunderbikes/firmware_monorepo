@@ -28,7 +28,7 @@
             // Install Cortex-Debug extension from the VSCode marketplace to use this debug configuration
             "type": "cortex-debug",
             // Specify launch or attach. Use launch to start a new debug session or attach to connect to an existing one.
-            "request": "launch",
+            "request": "attach",
             // Specify the debugger to use. Use "stutil" for ST-Link, "jlink" for J-Link, or "openocd" for OpenOCD.
             "servertype": "stutil",
 
@@ -41,7 +41,9 @@
             //Use this when you want a breakpoint at main 
             "runToEntryPoint": "main",
 
-            "svdFile": "${workspaceFolder}/svd/STM32F205.svd"
+            "svdFile": "${workspaceFolder}/svd/STM32F205.svd",
+            
+            "showDevDebugOutput": "raw"
         }
     ]
 }
